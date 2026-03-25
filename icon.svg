@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAC30"/>
+      <stop offset="100%" stop-color="#FF6500"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded rect background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Donut chart segments (r=155, circumference≈974) -->
+  <!-- Segment 1: 40% ≈ 390 -->
+  <circle cx="256" cy="256" r="155" fill="none"
+    stroke="rgba(255,255,255,0.95)" stroke-width="50"
+    stroke-dasharray="390 584" stroke-dashoffset="0"
+    transform="rotate(-90 256 256)"/>
+  <!-- Segment 2: 25% ≈ 244 -->
+  <circle cx="256" cy="256" r="155" fill="none"
+    stroke="rgba(255,255,255,0.60)" stroke-width="50"
+    stroke-dasharray="242 732" stroke-dashoffset="-394"
+    transform="rotate(-90 256 256)"/>
+  <!-- Segment 3: 15% ≈ 146 -->
+  <circle cx="256" cy="256" r="155" fill="none"
+    stroke="rgba(255,255,255,0.35)" stroke-width="50"
+    stroke-dasharray="144 830" stroke-dashoffset="-640"
+    transform="rotate(-90 256 256)"/>
+  <!-- Segment 4: rest -->
+  <circle cx="256" cy="256" r="155" fill="none"
+    stroke="rgba(255,255,255,0.18)" stroke-width="50"
+    stroke-dasharray="168 806" stroke-dashoffset="-788"
+    transform="rotate(-90 256 256)"/>
+
+  <!-- Donut hole -->
+  <circle cx="256" cy="256" r="104" fill="url(#bg)"/>
+
+  <!-- Checkmark in center -->
+  <polyline points="214,258 244,288 302,222"
+    fill="none" stroke="white" stroke-width="24"
+    stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>个人规划 · 任务打卡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="planner.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#FF9500">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="个人规划">
+    <link rel="apple-touch-icon" href="./icon.svg">
+</head>
+<body>
+    <div class="app" id="app">
+
+        <!-- Header -->
+        <header class="app-header" id="appHeader">
+            <div class="header-brand">
+                <span class="brand-name">个人规划</span>
+                <span class="brand-dot">·</span>
+                <span class="brand-page" id="brandPage">分析</span>
+            </div>
+            <div class="header-actions" id="headerActions">
+                <button class="btn-review" id="btnReview">
+                    <span class="review-dot" id="reviewDot"></span>
+                    <span class="review-medal">🏅</span>
+                    <span>复盘</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="app-main" id="appMain">
+            <!-- Rendered by JS -->
+        </main>
+
+        <!-- Tab Bar -->
+        <nav class="tab-bar">
+            <button class="tab-item active" data-tab="analytics">
+                <svg class="tab-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="12 6 12 12 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>分析</span>
+            </button>
+            <button class="tab-item" data-tab="checkin">
+                <svg class="tab-svg" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>打卡</span>
+            </button>
+            <button class="tab-item" data-tab="achievements">
+                <svg class="tab-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>成就</span>
+            </button>
+            <button class="tab-item" data-tab="profile">
+                <svg class="tab-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <span>我的</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Modal backdrop + sheet -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-sheet" id="modalSheet">
+        <div class="modal-handle"></div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="planner.js"></script>
+
+    <!-- Service Worker 注册 -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then(function (reg) {
+              console.log('[PWA] Service Worker 已注册，作用域：', reg.scope);
+            })
+            .catch(function (err) {
+              console.warn('[PWA] Service Worker 注册失败：', err);
+            });
+        });
+      }
+    </script>
+</body>
+</html>
